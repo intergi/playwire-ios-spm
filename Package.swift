@@ -26,6 +26,9 @@ let sdkDependencies: [Target.Dependency] = [
     "DTBiOSSDK",
     "AppLovinMediationAmazonAdMarketplaceAdapter",
     "Boltive",
+    .product(name: "PrebidMobile", package: "prebid-mobile-ios"),
+    .product(name: "PrebidMobileMAXAdapters", package: "prebid-mobile-ios"),
+    .product(name: "UID2", package: "uid2-ios-sdk"),
     .product(name: "GoogleMobileAds", package: "swift-package-manager-google-mobile-ads"),
     .product(
         name: "GoogleInteractiveMediaAds", package: "swift-package-manager-google-interactive-media-ads-ios"),
@@ -81,11 +84,13 @@ let distributionDependencies: [Target.Dependency] =
 
 let package = Package(
     name: "Playwire",
-    platforms: [.iOS(.v13)],
+    platforms: [.iOS(.v15)],
     products: [
         .library(name: "Playwire", targets: ["PlaywireDistribution"])
     ],
     dependencies: [
+        .package(url: "https://github.com/prebid/prebid-mobile-ios.git", exact: "3.5.0"),
+        .package(url: "https://github.com/IABTechLab/uid2-ios-sdk.git", exact: "3.0.2"),
         .package(url: "https://github.com/googleads/swift-package-manager-google-mobile-ads.git", exact: "13.7.0"),
         .package(
             url: "https://github.com/googleads/swift-package-manager-google-interactive-media-ads-ios.git",
@@ -125,12 +130,12 @@ let package = Package(
             dependencies: distributionDependencies
         ),
         playwireTarget,
-        // CocoaPods: AmazonPublisherServicesSDK 5.6.2
+        // Amazon Publisher Services SDK 5.6.2
         .binaryTarget(
             name: "DTBiOSSDK",
             path: "VendorFrameworks/DTBiOSSDK.xcframework"
         ),
-        // CocoaPods: AppLovinMediationAmazonAdMarketplaceAdapter 5.6.2.0
+        // AppLovin Amazon Ad Marketplace adapter 5.6.2.0
         .binaryTarget(
             name: "AppLovinMediationAmazonAdMarketplaceAdapter",
             path: "VendorFrameworks/AppLovinMediationAmazonAdMarketplaceAdapter.xcframework"
