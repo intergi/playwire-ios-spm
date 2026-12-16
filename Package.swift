@@ -29,6 +29,7 @@ let sdkDependencies: [Target.Dependency] = [
     .product(name: "PrebidMobile", package: "prebid-mobile-ios"),
     .product(name: "PrebidMobileMAXAdapters", package: "prebid-mobile-ios"),
     .product(name: "UID2", package: "uid2-ios-sdk"),
+    .product(name: "SwiftASN1", package: "swift-asn1"),
     .product(name: "GoogleMobileAds", package: "swift-package-manager-google-mobile-ads"),
     .product(
         name: "GoogleInteractiveMediaAds", package: "swift-package-manager-google-interactive-media-ads-ios"),
@@ -91,6 +92,10 @@ let package = Package(
     dependencies: [
         .package(url: "https://github.com/prebid/prebid-mobile-ios.git", exact: "3.5.0"),
         .package(url: "https://github.com/IABTechLab/uid2-ios-sdk.git", exact: "3.0.2"),
+        // SwiftASN1 1.8.0 treats warnings as errors, which conflicts with Xcode 26's package warning suppression.
+        // Once publishers no longer need Xcode 26 support, remove this pin, the product reference above,
+        // and the matching pin in Playwire.xcodeproj.
+        .package(url: "https://github.com/apple/swift-asn1.git", exact: "1.7.6"),
         .package(url: "https://github.com/googleads/swift-package-manager-google-mobile-ads.git", exact: "13.7.0"),
         .package(
             url: "https://github.com/googleads/swift-package-manager-google-interactive-media-ads-ios.git",
